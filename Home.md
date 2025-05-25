@@ -31,10 +31,25 @@ Link : https://www.diffchecker.com/YaORObwO/
 # 2. PraxisOpenItems (ToDo) 
 * DEV: TaskSummaryId : "903c4d90-248b-4f7e-82d8-e01649a32a57"
 * Create Error Log : https://pastebin.com/BeQ3eJPU 
+* We are also facing some error log in dev while trying to update : error log https://pastebin.com/Q0dc2ZWS 
 * STG: TaskSummaryId: "ca9624e6-0f22-4541-9c0c-55d04344f160"
 
 ### PraxisOpenItems Difference 
 https://www.diffchecker.com/cArynrTK/
 
+## PraxisOpenItem Issues Found - DEV needs to match STG format
+
+| Props Name | DEV | STG (Expected value/Format) | Note |
+|----------|----------|----------|---------------|
+| **TaskSchedule._t** | Missing | "TaskSchedule" | Need to add _t field with "TaskSchedule" value |
+| **TaskSchedule.CreatedBy** | null | null | Both null - OK |
+| **TaskSchedule.CreateDate** | "0001-01-01T00:00:00" | Date(-62135596800000) | Need Date wrapper instead of string |
+| **TaskSchedule._id** | "5cd26235-07ae-4fb2-9560-d1ed74019df5" (as ItemId) | "f93c6147-6e7e-4978-8b8b-fde14851e301" | Need separate _id field, not just ItemId |
+| **TaskSchedule.LastUpdateDate** | "2025-05-25T08:36:11.1367266+00:00" | ISODate("2025-05-25T08:42:41.433Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.FromDateTime** | "2025-05-25T00:00:00Z" | ISODate("2025-05-25T00:00:00.000Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.ToDateTime** | "2025-05-25T23:59:59Z" | ISODate("2025-05-25T23:59:59.000Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.TaskDateTime** | "2025-05-25T00:00:00Z" | ISODate("2025-05-25T00:00:00.000Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.SubmissionDate** | "0001-01-01T00:00:00" | Date(-62135596800000) | Need Date wrapper instead of string |
+| **TaskSchedule.ItemId** | "5cd26235-07ae-4fb2-9560-d1ed74019df5" | Not present in STG | This field should be removed or renamed to _id |
 
 
