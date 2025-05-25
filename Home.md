@@ -52,4 +52,6 @@ https://www.diffchecker.com/cArynrTK/
 | **TaskSchedule.SubmissionDate** | "0001-01-01T00:00:00" | Date(-62135596800000) | Need Date wrapper instead of string |
 | **TaskSchedule.ItemId** | "5cd26235-07ae-4fb2-9560-d1ed74019df5" | Not present in STG | This field should be removed or renamed to _id |
 
+# 3. PraxisProcessGuides(Guide)
+
 
