@@ -54,6 +54,19 @@ https://www.diffchecker.com/cArynrTK/
 
 # 3. PraxisProcessGuides(Guide)
 There are also some data format issues in ProcessGuide 
-### See this in Diff checker https://www.diffchecker.com/P9tx8U7C/ 
+### PraxisProcessGuides Difference
+ https://www.diffchecker.com/P9tx8U7C/ 
 
+## PraxisProcessGuide Issues Found - DEV needs to match STG format
 
+| Props Name | DEV | STG (Expected value/Format) | Note |
+|----------|----------|----------|---------------|
+| **TaskSchedule._t** | Missing | "TaskSchedule" | Need to add _t field with "TaskSchedule" value |
+| **TaskSchedule.CreateDate** | "0001-01-01T00:00:00" | Date(-62135596800000) | Need Date wrapper instead of string |
+| **TaskSchedule._id** | "95233338-2df4-41ac-9395-5616ee2da250" (as ItemId) | "d4b3ff29-195d-4b3e-a34c-d2af0864c20e" | Need separate _id field, not just ItemId |
+| **TaskSchedule.LastUpdateDate** | "2025-05-25T09:11:19.7612762+00:00" | ISODate("2025-05-25T09:16:01.896Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.FromDateTime** | "2025-05-25T00:00:00Z" | ISODate("2025-05-25T00:00:00.000Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.ToDateTime** | "2025-05-25T23:59:59Z" | ISODate("2025-05-25T23:59:59.000Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.TaskDateTime** | "2025-05-25T00:00:00Z" | ISODate("2025-05-25T00:00:00.000Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.SubmissionDate** | "0001-01-01T00:00:00" | Date(-62135596800000) | Need Date wrapper instead of string |
+| **TaskSchedule.ItemId** | "95233338-2df4-41ac-9395-5616ee2da250" | Not present in STG | This field should be removed or renamed to _id |
