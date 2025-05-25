@@ -11,6 +11,8 @@ I've compiled a list of the affected fields, categorized by entity name. Kindly 
 ![image](https://github.com/user-attachments/assets/a37bef4d-b0ed-45c3-b444-9b1503e13dd1)
 ![image](https://github.com/user-attachments/assets/bbc435d8-cb77-4d15-b9b9-35b36e8bebe3)
 
+### Diff checker of PraxisTask
+Link : https://www.diffchecker.com/YaORObwO/ 
 ## Issues Found - DEV needs to match STG format
 
 | Props Name | DEV | STG (Expected value/Format) | Note |
