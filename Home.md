@@ -6,7 +6,7 @@ I've compiled a list of the affected fields, categorized by entity name. Kindly 
 
 ***
 
-# 1.PraxisTask 
+# 1. PraxisTask (Monitor)
 
 ![image](https://github.com/user-attachments/assets/a37bef4d-b0ed-45c3-b444-9b1503e13dd1)
 ![image](https://github.com/user-attachments/assets/bbc435d8-cb77-4d15-b9b9-35b36e8bebe3)
@@ -27,4 +27,14 @@ Link : https://www.diffchecker.com/YaORObwO/
 | **TaskSchedule.SubmissionDate** | "0001-01-01T00:00:00" | Date(-62135596800000) | Need Date wrapper instead of string |
 | **TaskSchedule.ItemId** | "3fc27d9a-c4cc-448b-b251-5c5d2c1e08b4" | Not present in STG | This field should be removed or renamed to _id |
 | **TaskSchedule.LastUpdatedBy** |  |  | Need ISODate wrapper instead of string |
+
+# 2. PraxisOpenItems (ToDo) 
+* DEV: TaskSummaryId : "903c4d90-248b-4f7e-82d8-e01649a32a57"
+* Create Error Log : https://pastebin.com/BeQ3eJPU 
+* STG: TaskSummaryId: "ca9624e6-0f22-4541-9c0c-55d04344f160"
+
+### PraxisOpenItems Difference 
+https://www.diffchecker.com/cArynrTK/
+
+
 
