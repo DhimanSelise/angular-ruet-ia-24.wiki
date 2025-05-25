@@ -53,5 +53,7 @@ https://www.diffchecker.com/cArynrTK/
 | **TaskSchedule.ItemId** | "5cd26235-07ae-4fb2-9560-d1ed74019df5" | Not present in STG | This field should be removed or renamed to _id |
 
 # 3. PraxisProcessGuides(Guide)
+There are also some data format issues in ProcessGuide 
+### See this in Diff checker https://www.diffchecker.com/P9tx8U7C/ 
 
 
