@@ -11,11 +11,18 @@ I've compiled a list of the affected fields, categorized by entity name. Kindly 
 ![image](https://github.com/user-attachments/assets/a37bef4d-b0ed-45c3-b444-9b1503e13dd1)
 ![image](https://github.com/user-attachments/assets/bbc435d8-cb77-4d15-b9b9-35b36e8bebe3)
 
-| Props Name | DEV | STG (Expected value/ Format)| Note |
+## Issues Found - DEV needs to match STG format
+
+| Props Name | DEV | STG (Expected value/Format) | Note |
 |----------|----------|----------|---------------|
-| FromDateTime  | "2025-05-25T00:00:00Z" | ISODate("2025-05-25T00:00:00.000Z")  | Need this with ISO wrapper |
-| ToDateTime | "2025-05-25T00:00:00Z"  | ISODate("2025-05-25T23:59:59.000Z") | Need this with ISO wrapper |
-|TaskDateTime | | | Need in ISO wrapper |
-|LastUpdateDate | | | Need in ISO wrapper |
-|LastUpdatedBy | | | Need in ISO wrapper |
-|SubmissionDate | "0001-01-01T00:00:00" | Date(-62135596800000) | Need in Date wrapper | 
+| **TaskSchedule._t** | Missing | "TaskSchedule" | (Optional) Need to add _t field with "TaskSchedule" value |
+| **TaskSchedule.CreateDate** | "0001-01-01T00:00:00" | Date(-62135596800000) | Need Date wrapper instead of string |
+| **TaskSchedule._id** | "3fc27d9a-c4cc-448b-b251-5c5d2c1e08b4" (as ItemId) | "92a7c06b-edbe-4507-82d1-9b1d5681b8aa" | Need separate _id field, not just ItemId |
+| **TaskSchedule.LastUpdateDate** | "2025-05-25T06:41:23.3263523+00:00" | ISODate("2025-05-25T06:42:22.787Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.FromDateTime** | "2025-05-25T00:00:00Z" | ISODate("2025-05-25T00:00:00.000Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.ToDateTime** | "2025-05-25T23:59:59Z" | ISODate("2025-05-25T23:59:59.000Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.TaskDateTime** | "2025-05-25T00:00:00Z" | ISODate("2025-05-25T00:00:00.000Z") | Need ISODate wrapper instead of string |
+| **TaskSchedule.SubmissionDate** | "0001-01-01T00:00:00" | Date(-62135596800000) | Need Date wrapper instead of string |
+| **TaskSchedule.ItemId** | "3fc27d9a-c4cc-448b-b251-5c5d2c1e08b4" | Not present in STG | This field should be removed or renamed to _id |
+| **TaskSchedule.LastUpdatedBy** |  |  | Need ISODate wrapper instead of string |
+
